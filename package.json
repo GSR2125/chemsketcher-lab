@@ -1,0 +1,56 @@
+{
+  "name": "chemsketcher-lab",
+  "productName": "ChemSketcher Lab",
+  "version": "0.1.0",
+  "description": "Offline Windows desktop chemical structure editor and NMR shift predictor",
+  "license": "GPL-3.0-only",
+  "author": "ChemSketcher Lab Contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GSR2125/chemsketcher-lab.git"
+  },
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "copy:wasm": "node scripts/copy-wasm.mjs",
+    "predev": "npm run copy:wasm",
+    "prebuild": "npm run copy:wasm",
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run copy:wasm && npm run build:renderer && npm run build:electron",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:feasibility": "vitest run tests/feasibility",
+    "test:e2e": "playwright test",
+    "audit:licenses": "node scripts/audit-licenses.mjs",
+    "dist:win": "npm run build && electron-builder --win nsis --publish never",
+    "start": "electron dist-electron/main.js"
+  },
+  "dependencies": {
+    "@rdkit/rdkit": "2026.9.3",
+    "events": "^3.3.0",
+    "fast-xml-parser": "5.12.2",
+    "ketcher-core": "3.21.0",
+    "ketcher-react": "3.21.0",
+    "ketcher-standalone": "3.21.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0",
+    "typescript": "~5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "overrides": {
+    "ketcher-macromolecules": "3.21.0"
+  }
+}

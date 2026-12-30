@@ -1,0 +1,43 @@
+appId: org.chemsketcherlab.desktop
+productName: ChemSketcher Lab
+copyright: Copyright (c) 2026 ChemSketcher Lab Contributors (GPL-3.0-only)
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - LICENSE
+  - THIRD_PARTY_NOTICES.md
+  - LICENSING.md
+
+asar: true
+asarUnpack:
+  - "dist/rdkit/**/*"
+  - "**/*.wasm"
+
+extraResources:
+  - from: resources/nmr-data
+    to: nmr-data
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: ChemSketcher-Lab-${version}-Setup-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ChemSketcher Lab
+  license: LICENSE
